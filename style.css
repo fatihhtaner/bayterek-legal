@@ -1,51 +1,130 @@
+/* Bay Terek sitesi: oyunun keçe görünümü. Görseller legal/img (tools/legal_gorsel.sh), sayfalar tools/legal_pages.py */
 :root {
-  --bg: #1f140b;
-  --panel: #2b1c10;
-  --line: #5a3c20;
-  --gold: #e8bf4f;
-  --cream: #fff5d9;
-  --muted: #d9ccb3;
-  --red: #b83329;
+  --gece: #1d2e55;
+  --lacivert: #2c4679;
+  --kizil: #b82f28;
+  --koyu-kizil: #6e1717;
+  --hardal: #e5a52f;
+  --krem: #fbecc9;
+  --kagit: #fdf3da;
+  --yazi: #33231a;
+  --soluk: #6d5845;
+  --yuvarlak: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--cream);
-  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--krem);
+  background: var(--gece) url(img/kece.jpg) 0 0 / 200px;
+  background-blend-mode: multiply;
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-header img { width: 64px; height: 64px; border-radius: 14px; border: 2px solid var(--line); }
-header h1 { margin: 0; font-size: 26px; color: var(--gold); }
-header p { margin: 0; color: var(--muted); font-size: 14px; }
+h1, h2, h3 { font-family: var(--yuvarlak); line-height: 1.2; text-wrap: balance; }
+img { max-width: 100%; }
+a { color: inherit; }
+a:focus-visible, select:focus-visible { outline: 3px solid var(--hardal); outline-offset: 3px; }
+:lang(ko) { word-break: keep-all; }
+
+/* Kilim şerit: oyundaki çubukların kenarıyla aynı parça */
 .kilim {
-  height: 8px; margin: 16px 0 24px; border-radius: 4px;
-  background: repeating-linear-gradient(90deg, var(--red) 0 12px, var(--gold) 12px 16px, var(--red) 16px 28px, #7a1f18 28px 32px);
+  position: relative; height: 36px; margin: -6px 0;
+  background: url(img/serit.png) 50% 0 / 45px 36px repeat-x;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .4));
 }
-nav.lang { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-nav.lang a {
-  color: var(--cream); text-decoration: none; padding: 6px 14px; border-radius: 8px;
-  background: var(--panel); border: 1px solid var(--line); font-weight: 600; font-size: 14px;
+
+/* Dil seçimi: JavaScript varsa açılır liste, yoksa bağlantılar */
+html:not(.js) select.dil, .js nav.lang { display: none; }
+.js section:not(.acik) { display: none; }
+select.dil {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  color: var(--krem); font: 600 16px/1.2 var(--yuvarlak);
+  padding: 12px 40px 12px 18px; border: 2px dashed rgba(251, 236, 201, .55); border-radius: 14px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%23e5a52f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center / 12px no-repeat,
+    var(--lacivert);
 }
-nav.lang a:hover { border-color: var(--gold); }
-nav.lang a.on { background: var(--gold); color: var(--bg); border-color: var(--gold); }
-section[dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
-section[dir="rtl"] th, section[dir="rtl"] td { text-align: right; }
-section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 24px 20px; margin-bottom: 24px; }
-h2 { color: var(--gold); font-size: 22px; margin: 16px 0 4px; }
-h3 { color: var(--gold); font-size: 17px; margin: 22px 0 4px; }
-p, li { color: var(--cream); }
-.meta { color: var(--muted); font-size: 14px; margin-top: 0; }
-a { color: var(--gold); }
-ul { padding-left: 22px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
-th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--line); }
-th { color: var(--gold); font-weight: 600; }
-.links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.links a {
-  display: block; padding: 16px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line);
-  text-decoration: none; color: var(--cream); font-weight: 600;
+select.dil option { color: var(--yazi); background: #fff; }
+nav.lang { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 24px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 20px 56px; }
+footer { padding: 26px 20px 34px; text-align: center; font-size: 14px; opacity: .8; }
+
+/* Düğme: dikişli kızıl keçe */
+.dugme {
+  display: inline-block; padding: 17px 34px; border-radius: 20px;
+  color: #fff6e0; text-decoration: none; font: 700 20px/1.2 var(--yuvarlak);
+  background: var(--kizil) url(img/kece.jpg) 0 0 / 200px; background-blend-mode: multiply;
+  outline: 2px dashed rgba(253, 243, 218, .8); outline-offset: -8px;
+  box-shadow: 0 5px 0 var(--koyu-kizil), 0 10px 18px rgba(0, 0, 0, .35);
 }
-.links a span { display: block; color: var(--muted); font-weight: 400; font-size: 14px; }
-footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 32px; }
+.dugme:hover { background-color: #cb3a31; }
+.dugme:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--koyu-kizil), 0 4px 8px rgba(0, 0, 0, .35); }
+.dugme:focus-visible { outline: 3px solid var(--hardal); outline-offset: 4px; }
+
+.sayfalar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
+.sayfalar a {
+  padding: 12px 24px; border-radius: 14px; text-decoration: none; font: 600 16px/1.2 var(--yuvarlak);
+  background: var(--lacivert); border: 2px dashed rgba(251, 236, 201, .55);
+}
+.sayfalar a:hover, select.dil:hover { border-color: var(--hardal); }
+
+/* ---------- Tanıtım sayfası ---------- */
+.sahne img { display: block; width: 100%; height: auto; max-height: 76vh; object-fit: cover; object-position: 50% 100%; }
+.tanitim .logo { position: relative; max-width: 560px; margin: -74px auto 0; padding: 0 20px; line-height: 0; }
+.logo img { width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
+.tanitim .ust { display: flex; justify-content: center; margin: 18px 0 0; }
+.giris { max-width: 640px; margin: 0 auto; text-align: center; }
+.giris .ad { margin: 20px 0 -12px; font: 700 24px/1.2 var(--yuvarlak); color: var(--hardal); }
+.slogan { margin: 24px 0 10px; font: 700 clamp(25px, 4.5vw, 36px)/1.2 var(--yuvarlak); text-wrap: balance; }
+.ozet { margin: 0 0 28px; font-size: 18px; text-wrap: pretty; }
+.not { margin: 18px 0 0; font-size: 15px; opacity: .85; }
+.kartlar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 56px; }
+figure {
+  display: flex; flex-direction: column; margin: 0; padding: 12px; border-radius: 26px; color: var(--yazi);
+  background: linear-gradient(rgba(253, 243, 218, .62) 0 0), url(img/kece.jpg) 0 0 / 200px, var(--kagit); background-blend-mode: normal, multiply;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+}
+figure img { display: block; width: 100%; height: auto; border-radius: 17px; }
+figcaption { flex: 1; margin-top: 12px; padding: 12px 14px 16px; text-align: center; border: 2px dashed #d3ab66; border-radius: 15px; }
+figcaption h2 { margin: 2px 0 6px; font-size: 21px; color: #a3261f; }
+figcaption p { margin: 0; font-size: 16px; line-height: 1.45; text-wrap: balance; }
+
+/* ---------- Gizlilik ve destek ---------- */
+.belge header { padding: 20px 20px 22px; text-align: center; line-height: 0; }
+.belge .logo { display: inline-block; width: 250px; }
+.belge main { max-width: 800px; }
+.belge .ust { display: flex; align-items: flex-end; justify-content: space-between; height: 190px; margin-bottom: -14px; }
+.belge .ust .figur { position: relative; z-index: 1; height: 172px; width: auto; margin-inline-start: 26px; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .4)); }
+.belge .ust select { margin: 0 0 40px auto; }
+.kagit {
+  position: relative; padding: 34px 44px 40px; border-radius: 28px; color: var(--yazi);
+  background: linear-gradient(rgba(253, 243, 218, .62) 0 0), url(img/kece.jpg) 0 0 / 200px, var(--kagit); background-blend-mode: normal, multiply;
+  outline: 2px dashed #d3ab66; outline-offset: -13px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .38);
+}
+.kagit h2 { margin: 6px 0 4px; font-size: clamp(21px, 7vw, 34px); overflow-wrap: break-word; hyphens: auto; color: #a3261f; }
+.kagit h3 { margin: 30px 0 6px; font-size: 20px; color: #24407a; }
+.kagit p { margin: 10px 0; }
+.kagit a { color: #a3261f; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.kagit .meta { margin-top: 0; color: var(--soluk); font-size: 15px; }
+.kagit ul { margin: 8px 0; padding-inline-start: 22px; }
+.kagit li { margin: 4px 0; }
+.kagit li::marker { color: #c98a1c; }
+.kagit table { width: 100%; margin: 14px 0; border-collapse: collapse; font-size: 16px; }
+.kagit th, .kagit td { padding: 10px 8px; text-align: start; vertical-align: top; border-bottom: 2px dashed #dfc08a; }
+.kagit th { color: #24407a; }
+
+@media (max-width: 760px) {
+  .tanitim .logo { max-width: 340px; margin-top: -48px; }
+  .tanitim .ust { margin-top: 12px; }
+  .kartlar { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; margin-top: 44px; }
+  main { padding-inline: 14px; }
+  .kilim { height: 28px; background-size: 35px 28px; }
+  .belge header { padding: 14px 20px 16px; }
+  .belge .logo { width: 190px; }
+  .belge .ust { height: 150px; }
+  .belge .ust .figur { height: 138px; margin-inline-start: 14px; }
+  .belge .ust select { margin-bottom: 32px; }
+  .kagit { padding: 28px 26px 32px; outline-offset: -10px; border-radius: 24px; }
+}

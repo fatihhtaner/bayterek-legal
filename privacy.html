@@ -1224,7 +1224,7 @@
   </section>
 </main>
 <div class="kilim"></div>
-<footer>© 2026 İbrahim Fatih Taner</footer>
+<footer>© <span class="yil">2027</span> İbrahim Fatih Taner</footer>
 <script>
 (function () {
   var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
@@ -1260,6 +1260,8 @@
   });
   window.addEventListener("hashchange", function () { show(pick()); });
   show(pick());
+  // Yıl kendiliğinden ilerler; betik kapalıysa sayfadaki yıl kalır
+  document.querySelector(".yil").textContent = Math.max(2027, new Date().getFullYear());
 })();
 </script>
 </body>
